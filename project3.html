@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Project 3 by Sheldon Jensen: a Python turtle graphics neighborhood scene.">
+    <title>Project 3: Turtle Graphics Scene - Sheldon Jensen</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+pre { line-height: 125%; }
+td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+.code .hll { background-color: #49483e }
+.code { background: #272822; color: #F8F8F2 }
+.code .c { color: #959077 } /* Comment */
+.code .err { color: #ED007E; background-color: #1E0010 } /* Error */
+.code .esc { color: #F8F8F2 } /* Escape */
+.code .g { color: #F8F8F2 } /* Generic */
+.code .k { color: #66D9EF } /* Keyword */
+.code .l { color: #AE81FF } /* Literal */
+.code .n { color: #F8F8F2 } /* Name */
+.code .o { color: #FF4689 } /* Operator */
+.code .x { color: #F8F8F2 } /* Other */
+.code .p { color: #F8F8F2 } /* Punctuation */
+.code .ch { color: #959077 } /* Comment.Hashbang */
+.code .cm { color: #959077 } /* Comment.Multiline */
+.code .cp { color: #959077 } /* Comment.Preproc */
+.code .cpf { color: #959077 } /* Comment.PreprocFile */
+.code .c1 { color: #959077 } /* Comment.Single */
+.code .cs { color: #959077 } /* Comment.Special */
+.code .gd { color: #FF4689 } /* Generic.Deleted */
+.code .ge { color: #F8F8F2; font-style: italic } /* Generic.Emph */
+.code .ges { color: #F8F8F2; font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.code .gr { color: #FF4689 } /* Generic.Error */
+.code .gh { color: #F8F8F2 } /* Generic.Heading */
+.code .gi { color: #A6E22E } /* Generic.Inserted */
+.code .go { color: #66D9EF } /* Generic.Output */
+.code .gp { color: #FF4689; font-weight: bold } /* Generic.Prompt */
+.code .gs { color: #F8F8F2; font-weight: bold } /* Generic.Strong */
+.code .gu { color: #959077 } /* Generic.Subheading */
+.code .gt { color: #66D9EF } /* Generic.Traceback */
+.code .kc { color: #66D9EF } /* Keyword.Constant */
+.code .kd { color: #66D9EF } /* Keyword.Declaration */
+.code .kn { color: #FF4689 } /* Keyword.Namespace */
+.code .kp { color: #66D9EF } /* Keyword.Pseudo */
+.code .kr { color: #66D9EF } /* Keyword.Reserved */
+.code .kt { color: #66D9EF } /* Keyword.Type */
+.code .ld { color: #E6DB74 } /* Literal.Date */
+.code .m { color: #AE81FF } /* Literal.Number */
+.code .s { color: #E6DB74 } /* Literal.String */
+.code .na { color: #A6E22E } /* Name.Attribute */
+.code .nb { color: #A6E22E } /* Name.Builtin */
+.code .nc { color: #A6E22E } /* Name.Class */
+.code .no { color: #66D9EF } /* Name.Constant */
+.code .nd { color: #A6E22E } /* Name.Decorator */
+.code .ni { color: #F8F8F2 } /* Name.Entity */
+.code .ne { color: #A6E22E } /* Name.Exception */
+.code .nf { color: #A6E22E } /* Name.Function */
+.code .nl { color: #F8F8F2 } /* Name.Label */
+.code .nn { color: #F8F8F2 } /* Name.Namespace */
+.code .nx { color: #A6E22E } /* Name.Other */
+.code .py { color: #F8F8F2 } /* Name.Property */
+.code .nt { color: #FF4689 } /* Name.Tag */
+.code .nv { color: #F8F8F2 } /* Name.Variable */
+.code .ow { color: #FF4689 } /* Operator.Word */
+.code .pm { color: #F8F8F2 } /* Punctuation.Marker */
+.code .w { color: #F8F8F2 } /* Text.Whitespace */
+.code .mb { color: #AE81FF } /* Literal.Number.Bin */
+.code .mf { color: #AE81FF } /* Literal.Number.Float */
+.code .mh { color: #AE81FF } /* Literal.Number.Hex */
+.code .mi { color: #AE81FF } /* Literal.Number.Integer */
+.code .mo { color: #AE81FF } /* Literal.Number.Oct */
+.code .sa { color: #E6DB74 } /* Literal.String.Affix */
+.code .sb { color: #E6DB74 } /* Literal.String.Backtick */
+.code .sc { color: #E6DB74 } /* Literal.String.Char */
+.code .dl { color: #E6DB74 } /* Literal.String.Delimiter */
+.code .sd { color: #E6DB74 } /* Literal.String.Doc */
+.code .s2 { color: #E6DB74 } /* Literal.String.Double */
+.code .se { color: #AE81FF } /* Literal.String.Escape */
+.code .sh { color: #E6DB74 } /* Literal.String.Heredoc */
+.code .si { color: #E6DB74 } /* Literal.String.Interpol */
+.code .sx { color: #E6DB74 } /* Literal.String.Other */
+.code .sr { color: #E6DB74 } /* Literal.String.Regex */
+.code .s1 { color: #E6DB74 } /* Literal.String.Single */
+.code .ss { color: #E6DB74 } /* Literal.String.Symbol */
+.code .bp { color: #A6E22E } /* Name.Builtin.Pseudo */
+.code .fm { color: #A6E22E } /* Name.Function.Magic */
+.code .vc { color: #F8F8F2 } /* Name.Variable.Class */
+.code .vg { color: #F8F8F2 } /* Name.Variable.Global */
+.code .vi { color: #F8F8F2 } /* Name.Variable.Instance */
+.code .vm { color: #F8F8F2 } /* Name.Variable.Magic */
+.code .il { color: #AE81FF } /* Literal.Number.Integer.Long */
+        .code {
+            border-radius: 12px;
+            padding: 16px 20px;
+            overflow-x: auto;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+        .code pre { margin: 0; }
+        .scene {
+            max-width: 100%;
+            border-radius: 12px;
+            margin: 8px auto 18px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Turtle Graphics Scene</h1>
+        <hr>
+        <p class="contact"><a href="index.html">Back to About Me</a></p>
+    </header>
+
+    <main>
+        <section aria-labelledby="result-heading">
+            <h2 id="result-heading">The Scene</h2>
+            <img src="project3-scene.jpg" alt="Turtle drawing of a sunny neighborhood: three houses, four round trees, three clouds and a sun with rays above green grass" class="scene">
+            <p>
+                CS 110 Project 3. A Python program that uses the turtle module to draw a sunny
+                neighborhood: three houses, four trees, clouds, and a sun with rays.
+            </p>
+        </section>
+
+        <section aria-labelledby="how-heading">
+            <h2 id="how-heading">How It Works</h2>
+            <p>
+                This project refactored my Project 2 scene. I split one long drawing function into
+                small ones (<code>draw_house</code>, <code>draw_tree</code>, <code>draw_sun</code>,
+                <code>draw_cloud</code>), so each draws one object from a single anchor point and a size.
+                The houses, trees and clouds are stored in lists and drawn with <code>for</code> loops,
+                and colors and positions are named constants at the top of the file.
+            </p>
+        </section>
+
+        <section aria-labelledby="code-heading">
+            <h2 id="code-heading">The Code</h2>
+            <div class="code"><pre><span></span><span class="sd">'''</span>
+<span class="sd">Sheldon Jensen</span>
+<span class="sd">Project 3: Turtle Graphics Scene Refactoring</span>
+
+<span class="sd">Scene description: This program draws a sunny neightborhood on green grass. The original project 2 scene (one house, one tree, and the sun) can still be shown by setting enhanced scene to false. The enhanced scene is more populated with multiple houses, trees, clouds, and sun rays. I did this by storing the houses, trees, and clouds in lists and using for loops to draw each one with the same function.</span>
+
+<span class="sd">Improvements: I broke my long draw_scene function into smaller functions like draw_house, draw_tree, draw_sun, and draw_cloud, so each one only draws one object. Intead of using separate cords for every shape, each figure is now placed with one anchor point and a size, and irs parts (like the door and roof) are now calculated from that size. I replaced hard-coded colors and positions with named constants at the top of the file so they only need to be changed in one place. I also added a draw_circle_at helper that draws a circle from its center, and grouped the code into labeled sections so it is easier to read.</span>
+
+<span class="sd">'''</span>
+
+
+<span class="c1"># loads the Turtle graphics module, which is a built-in library in Python</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">turtle</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">setup_turtle</span><span class="p">():</span>
+<span class="w">    </span><span class="sd">"""Initialize turtle with standard settings"""</span>
+    <span class="n">t</span> <span class="o">=</span> <span class="n">turtle</span><span class="o">.</span><span class="n">Turtle</span><span class="p">()</span>
+    <span class="n">t</span><span class="o">.</span><span class="n">speed</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>  <span class="c1"># Fastest speed</span>
+    <span class="n">screen</span> <span class="o">=</span> <span class="n">turtle</span><span class="o">.</span><span class="n">Screen</span><span class="p">()</span>
+    <span class="n">screen</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">"Turtle Graphics Assignment"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">t</span><span class="p">,</span> <span class="n">screen</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">draw_rectangle</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">width</span><span class="p">,</span> <span class="n">height</span><span class="p">,</span> <span class="n">fill_color</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Draw a rectangle with optional fill"""</span>
+    <span class="k">if</span> <span class="n">fill_color</span><span class="p">:</span>
+        <span class="n">t</span><span class="o">.</span><span class="n">fillcolor</span><span class="p">(</span><span class="n">fill_color</span><span class="p">)</span>
+        <span class="n">t</span><span class="o">.</span><span class="n">begin_fill</span><span class="p">()</span>
+    <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">):</span>
+        <span class="n">t</span><span class="o">.</span><span class="n">forward</span><span class="p">(</span><span class="n">width</span><span class="p">)</span>
+        <span class="n">t</span><span class="o">.</span><span class="n">right</span><span class="p">(</span><span class="mi">90</span><span class="p">)</span>
+        <span class="n">t</span><span class="o">.</span><span class="n">forward</span><span class="p">(</span><span class="n">height</span><span class="p">)</span>
+        <span class="n">t</span><span class="o">.</span><span class="n">right</span><span class="p">(</span><span class="mi">90</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">fill_color</span><span class="p">:</span>
+        <span class="n">t</span><span class="o">.</span><span class="n">end_fill</span><span class="p">()</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">draw_square</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">size</span><span class="p">,</span> <span class="n">fill_color</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Draw a square with optional fill"""</span>
+    <span class="k">if</span> <span class="n">fill_color</span><span class="p">:</span>
+        <span class="n">t</span><span class="o">.</span><span class="n">fillcolor</span><span class="p">(</span><span class="n">fill_color</span><span class="p">)</span>
+        <span class="n">t</span><span class="o">.</span><span class="n">begin_fill</span><span class="p">()</span>
+    <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">4</span><span class="p">):</span>
+        <span class="n">t</span><span class="o">.</span><span class="n">forward</span><span class="p">(</span><span class="n">size</span><span class="p">)</span>
+        <span class="n">t</span><span class="o">.</span><span class="n">right</span><span class="p">(</span><span class="mi">90</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">fill_color</span><span class="p">:</span>
+        <span class="n">t</span><span class="o">.</span><span class="n">end_fill</span><span class="p">()</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">draw_triangle</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">size</span><span class="p">,</span> <span class="n">fill_color</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Draw an equilateral triangle with optional fill"""</span>
+    <span class="k">if</span> <span class="n">fill_color</span><span class="p">:</span>
+        <span class="n">t</span><span class="o">.</span><span class="n">fillcolor</span><span class="p">(</span><span class="n">fill_color</span><span class="p">)</span>
+        <span class="n">t</span><span class="o">.</span><span class="n">begin_fill</span><span class="p">()</span>
+    <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">):</span>
+        <span class="n">t</span><span class="o">.</span><span class="n">forward</span><span class="p">(</span><span class="n">size</span><span class="p">)</span>
+        <span class="n">t</span><span class="o">.</span><span class="n">left</span><span class="p">(</span><span class="mi">120</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">fill_color</span><span class="p">:</span>
+        <span class="n">t</span><span class="o">.</span><span class="n">end_fill</span><span class="p">()</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">draw_circle</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">radius</span><span class="p">,</span> <span class="n">fill_color</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Draw a circle with optional fill"""</span>
+    <span class="k">if</span> <span class="n">fill_color</span><span class="p">:</span>
+        <span class="n">t</span><span class="o">.</span><span class="n">fillcolor</span><span class="p">(</span><span class="n">fill_color</span><span class="p">)</span>
+        <span class="n">t</span><span class="o">.</span><span class="n">begin_fill</span><span class="p">()</span>
+    <span class="n">t</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="n">radius</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">fill_color</span><span class="p">:</span>
+        <span class="n">t</span><span class="o">.</span><span class="n">end_fill</span><span class="p">()</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">draw_polygon</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">sides</span><span class="p">,</span> <span class="n">size</span><span class="p">,</span> <span class="n">fill_color</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Draw a regular polygon with given number of sides"""</span>
+    <span class="k">if</span> <span class="n">fill_color</span><span class="p">:</span>
+        <span class="n">t</span><span class="o">.</span><span class="n">fillcolor</span><span class="p">(</span><span class="n">fill_color</span><span class="p">)</span>
+        <span class="n">t</span><span class="o">.</span><span class="n">begin_fill</span><span class="p">()</span>
+    <span class="n">angle</span> <span class="o">=</span> <span class="mi">360</span> <span class="o">/</span> <span class="n">sides</span>
+    <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">sides</span><span class="p">):</span>
+        <span class="n">t</span><span class="o">.</span><span class="n">forward</span><span class="p">(</span><span class="n">size</span><span class="p">)</span>
+        <span class="n">t</span><span class="o">.</span><span class="n">right</span><span class="p">(</span><span class="n">angle</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">fill_color</span><span class="p">:</span>
+        <span class="n">t</span><span class="o">.</span><span class="n">end_fill</span><span class="p">()</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">draw_curve</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">length</span><span class="p">,</span> <span class="n">curve_factor</span><span class="p">,</span> <span class="n">segments</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">fill_color</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Draw a curved line using small line segments</span>
+<span class="sd">    </span>
+<span class="sd">    Parameters:</span>
+<span class="sd">    - t: turtle object</span>
+<span class="sd">    - length: total length of the curve</span>
+<span class="sd">    - curve_factor: positive for upward curve, negative for downward curve</span>
+<span class="sd">    - segments: number of segments (higher = smoother curve)</span>
+<span class="sd">    - fill_color: optional color to fill if creating a closed shape</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="n">fill_color</span><span class="p">:</span>
+        <span class="n">t</span><span class="o">.</span><span class="n">fillcolor</span><span class="p">(</span><span class="n">fill_color</span><span class="p">)</span>
+        <span class="n">t</span><span class="o">.</span><span class="n">begin_fill</span><span class="p">()</span>
+        
+    <span class="n">segment_length</span> <span class="o">=</span> <span class="n">length</span> <span class="o">/</span> <span class="n">segments</span>
+    <span class="c1"># Save the original heading</span>
+    <span class="n">original_heading</span> <span class="o">=</span> <span class="n">t</span><span class="o">.</span><span class="n">heading</span><span class="p">()</span>
+    
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">segments</span><span class="p">):</span>
+        <span class="c1"># Calculate the angle for this segment</span>
+        <span class="n">angle</span> <span class="o">=</span> <span class="n">curve_factor</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">i</span> <span class="o">/</span> <span class="n">segments</span><span class="p">)</span>
+        <span class="n">t</span><span class="o">.</span><span class="n">right</span><span class="p">(</span><span class="n">angle</span><span class="p">)</span>
+        <span class="n">t</span><span class="o">.</span><span class="n">forward</span><span class="p">(</span><span class="n">segment_length</span><span class="p">)</span>
+        <span class="n">t</span><span class="o">.</span><span class="n">left</span><span class="p">(</span><span class="n">angle</span><span class="p">)</span>  <span class="c1"># Reset the angle for the next segment</span>
+    
+    <span class="c1"># Reset to original heading</span>
+    <span class="n">t</span><span class="o">.</span><span class="n">setheading</span><span class="p">(</span><span class="n">original_heading</span><span class="p">)</span>
+    
+    <span class="k">if</span> <span class="n">fill_color</span><span class="p">:</span>
+        <span class="n">t</span><span class="o">.</span><span class="n">end_fill</span><span class="p">()</span>
+        
+<span class="k">def</span><span class="w"> </span><span class="nf">jump_to</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Move turtle without drawing"""</span>
+    <span class="n">t</span><span class="o">.</span><span class="n">penup</span><span class="p">()</span>
+    <span class="n">t</span><span class="o">.</span><span class="n">goto</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
+    <span class="n">t</span><span class="o">.</span><span class="n">pendown</span><span class="p">()</span>
+
+
+<span class="c1"># =====================================================================</span>
+<span class="c1"># CONSTANTS</span>
+<span class="c1"># Values used in more than one place live here so they can be changed once.</span>
+<span class="c1"># =====================================================================</span>
+
+<span class="c1"># Set to False to show the original Project 2 scene instead</span>
+<span class="n">SHOW_ENHANCED_SCENE</span> <span class="o">=</span> <span class="kc">True</span>
+
+<span class="c1"># Colors</span>
+<span class="n">SKY_COLOR</span> <span class="o">=</span> <span class="s2">"skyblue"</span>
+<span class="n">GRASS_COLOR</span> <span class="o">=</span> <span class="s2">"green"</span>
+<span class="n">SUN_COLOR</span> <span class="o">=</span> <span class="s2">"yellow"</span>
+<span class="n">CLOUD_COLOR</span> <span class="o">=</span> <span class="s2">"white"</span>
+<span class="n">HOUSE_WALL_COLOR</span> <span class="o">=</span> <span class="s2">"tan"</span>
+<span class="n">ROOF_COLOR</span> <span class="o">=</span> <span class="s2">"brown"</span>
+<span class="n">DOOR_COLOR</span> <span class="o">=</span> <span class="s2">"saddlebrown"</span>
+<span class="n">TRUNK_COLOR</span> <span class="o">=</span> <span class="s2">"sienna"</span>
+<span class="n">FOLIAGE_COLOR</span> <span class="o">=</span> <span class="s2">"forestgreen"</span>
+<span class="n">WINDOW_COLOR</span> <span class="o">=</span> <span class="s2">"lightcyan"</span>
+
+<span class="c1"># Positions shared by the whole scene</span>
+<span class="n">GROUND_Y</span> <span class="o">=</span> <span class="o">-</span><span class="mi">100</span>        <span class="c1"># top edge of the grass; houses sit here</span>
+<span class="n">TREE_BASE_Y</span> <span class="o">=</span> <span class="o">-</span><span class="mi">150</span>     <span class="c1"># bottom of tree trunks (a little in front of the houses)</span>
+
+<span class="c1"># Tree proportions, relative to the foliage radius</span>
+<span class="n">TRUNK_WIDTH_RATIO</span> <span class="o">=</span> <span class="mf">0.6</span>
+<span class="n">TRUNK_HEIGHT_RATIO</span> <span class="o">=</span> <span class="mi">2</span>
+
+
+<span class="c1"># =====================================================================</span>
+<span class="c1"># UTILITY FUNCTIONS</span>
+<span class="c1"># Small helpers that hide positioning math from the drawing functions.</span>
+<span class="c1"># =====================================================================</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">draw_circle_at</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">center_x</span><span class="p">,</span> <span class="n">center_y</span><span class="p">,</span> <span class="n">radius</span><span class="p">,</span> <span class="n">fill_color</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Draw a circle centered on (center_x, center_y).</span>
+
+<span class="sd">    turtle.circle() starts at the bottom of the circle, so this moves the</span>
+<span class="sd">    turtle down by one radius first. Callers can think in terms of centers.</span>
+<span class="sd">    """</span>
+    <span class="n">jump_to</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">center_x</span><span class="p">,</span> <span class="n">center_y</span> <span class="o">-</span> <span class="n">radius</span><span class="p">)</span>
+    <span class="n">draw_circle</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">radius</span><span class="p">,</span> <span class="n">fill_color</span><span class="p">)</span>
+
+
+<span class="c1"># =====================================================================</span>
+<span class="c1"># BACKGROUND / SCENERY</span>
+<span class="c1"># =====================================================================</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">draw_sky</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">color</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Fill the whole window with a sky color."""</span>
+    <span class="n">screen</span> <span class="o">=</span> <span class="n">t</span><span class="o">.</span><span class="n">getscreen</span><span class="p">()</span>
+    <span class="n">screen</span><span class="o">.</span><span class="n">bgcolor</span><span class="p">(</span><span class="n">color</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">draw_ground</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">left_x</span><span class="p">,</span> <span class="n">top_y</span><span class="p">,</span> <span class="n">width</span><span class="p">,</span> <span class="n">height</span><span class="p">,</span> <span class="n">color</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Draw a strip of ground whose top-left corner is (left_x, top_y)."""</span>
+    <span class="n">jump_to</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">left_x</span><span class="p">,</span> <span class="n">top_y</span><span class="p">)</span>
+    <span class="n">draw_rectangle</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">width</span><span class="p">,</span> <span class="n">height</span><span class="p">,</span> <span class="n">color</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">draw_sun</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">center_x</span><span class="p">,</span> <span class="n">center_y</span><span class="p">,</span> <span class="n">radius</span><span class="p">,</span> <span class="n">rays</span><span class="o">=</span><span class="mi">0</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Draw the sun centered at (center_x, center_y).</span>
+
+<span class="sd">    rays: number of sun rays drawn around it (0 = plain circle, like Project 2).</span>
+<span class="sd">    """</span>
+    <span class="n">gap</span> <span class="o">=</span> <span class="n">radius</span> <span class="o">*</span> <span class="mf">0.2</span>          <span class="c1"># space between the sun and its rays</span>
+    <span class="n">ray_length</span> <span class="o">=</span> <span class="n">radius</span> <span class="o">*</span> <span class="mf">0.4</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">rays</span><span class="p">):</span>
+        <span class="n">angle</span> <span class="o">=</span> <span class="n">i</span> <span class="o">*</span> <span class="mi">360</span> <span class="o">/</span> <span class="n">rays</span>
+        <span class="n">radians</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">radians</span><span class="p">(</span><span class="n">angle</span><span class="p">)</span>
+        <span class="n">start_x</span> <span class="o">=</span> <span class="n">center_x</span> <span class="o">+</span> <span class="p">(</span><span class="n">radius</span> <span class="o">+</span> <span class="n">gap</span><span class="p">)</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">radians</span><span class="p">)</span>
+        <span class="n">start_y</span> <span class="o">=</span> <span class="n">center_y</span> <span class="o">+</span> <span class="p">(</span><span class="n">radius</span> <span class="o">+</span> <span class="n">gap</span><span class="p">)</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">radians</span><span class="p">)</span>
+        <span class="n">jump_to</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">start_x</span><span class="p">,</span> <span class="n">start_y</span><span class="p">)</span>
+        <span class="n">t</span><span class="o">.</span><span class="n">setheading</span><span class="p">(</span><span class="n">angle</span><span class="p">)</span>
+        <span class="n">t</span><span class="o">.</span><span class="n">forward</span><span class="p">(</span><span class="n">ray_length</span><span class="p">)</span>
+    <span class="n">t</span><span class="o">.</span><span class="n">setheading</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>             <span class="c1"># the other helpers expect the turtle facing east</span>
+
+    <span class="n">draw_circle_at</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">center_x</span><span class="p">,</span> <span class="n">center_y</span><span class="p">,</span> <span class="n">radius</span><span class="p">,</span> <span class="n">SUN_COLOR</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">draw_cloud</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">center_x</span><span class="p">,</span> <span class="n">center_y</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="mf">1.0</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Draw a puffy cloud made of three overlapping circles.</span>
+
+<span class="sd">    scale: 1.0 is a normal cloud; 0.5 is half size, and so on.</span>
+<span class="sd">    """</span>
+    <span class="n">side_radius</span> <span class="o">=</span> <span class="mi">25</span> <span class="o">*</span> <span class="n">scale</span>
+    <span class="n">middle_radius</span> <span class="o">=</span> <span class="mi">35</span> <span class="o">*</span> <span class="n">scale</span>
+    <span class="n">offset</span> <span class="o">=</span> <span class="mi">30</span> <span class="o">*</span> <span class="n">scale</span>
+    <span class="n">draw_circle_at</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">center_x</span> <span class="o">-</span> <span class="n">offset</span><span class="p">,</span> <span class="n">center_y</span><span class="p">,</span> <span class="n">side_radius</span><span class="p">,</span> <span class="n">CLOUD_COLOR</span><span class="p">)</span>
+    <span class="n">draw_circle_at</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">center_x</span> <span class="o">+</span> <span class="n">offset</span><span class="p">,</span> <span class="n">center_y</span><span class="p">,</span> <span class="n">side_radius</span><span class="p">,</span> <span class="n">CLOUD_COLOR</span><span class="p">)</span>
+    <span class="n">draw_circle_at</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">center_x</span><span class="p">,</span> <span class="n">center_y</span> <span class="o">+</span> <span class="mi">10</span> <span class="o">*</span> <span class="n">scale</span><span class="p">,</span> <span class="n">middle_radius</span><span class="p">,</span> <span class="n">CLOUD_COLOR</span><span class="p">)</span>
+
+
+<span class="c1"># =====================================================================</span>
+<span class="c1"># COMPOSITE FIGURES</span>
+<span class="c1"># Each figure is built from basic shapes and positioned by one anchor point,</span>
+<span class="c1"># so it can be reused anywhere in the scene at any size.</span>
+<span class="c1"># =====================================================================</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">draw_house</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">left_x</span><span class="p">,</span> <span class="n">base_y</span><span class="p">,</span> <span class="n">size</span><span class="p">,</span>
+               <span class="n">wall_color</span><span class="o">=</span><span class="n">HOUSE_WALL_COLOR</span><span class="p">,</span> <span class="n">roof_color</span><span class="o">=</span><span class="n">ROOF_COLOR</span><span class="p">,</span>
+               <span class="n">door_color</span><span class="o">=</span><span class="n">DOOR_COLOR</span><span class="p">,</span> <span class="n">has_window</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Draw a house whose bottom-left corner is at (left_x, base_y).</span>
+
+<span class="sd">    size: width and height of the square walls. The roof, door and window</span>
+<span class="sd">    are all scaled from this one number.</span>
+<span class="sd">    """</span>
+    <span class="n">top_y</span> <span class="o">=</span> <span class="n">base_y</span> <span class="o">+</span> <span class="n">size</span>
+
+    <span class="c1"># Walls</span>
+    <span class="n">jump_to</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">left_x</span><span class="p">,</span> <span class="n">top_y</span><span class="p">)</span>
+    <span class="n">draw_square</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">size</span><span class="p">,</span> <span class="n">wall_color</span><span class="p">)</span>
+
+    <span class="c1"># Roof sits on top of the walls</span>
+    <span class="n">jump_to</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">left_x</span><span class="p">,</span> <span class="n">top_y</span><span class="p">)</span>
+    <span class="n">draw_triangle</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">size</span><span class="p">,</span> <span class="n">roof_color</span><span class="p">)</span>
+
+    <span class="c1"># Door: centered, one third of the width, two thirds of the height</span>
+    <span class="n">door_width</span> <span class="o">=</span> <span class="n">size</span> <span class="o">/</span> <span class="mi">3</span>
+    <span class="n">door_height</span> <span class="o">=</span> <span class="n">size</span> <span class="o">*</span> <span class="mi">2</span> <span class="o">/</span> <span class="mi">3</span>
+    <span class="n">jump_to</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">left_x</span> <span class="o">+</span> <span class="n">door_width</span><span class="p">,</span> <span class="n">base_y</span> <span class="o">+</span> <span class="n">door_height</span><span class="p">)</span>
+    <span class="n">draw_rectangle</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">door_width</span><span class="p">,</span> <span class="n">door_height</span><span class="p">,</span> <span class="n">door_color</span><span class="p">)</span>
+
+    <span class="c1"># Optional window to the right of the door</span>
+    <span class="k">if</span> <span class="n">has_window</span><span class="p">:</span>
+        <span class="n">window_size</span> <span class="o">=</span> <span class="n">size</span> <span class="o">/</span> <span class="mi">5</span>
+        <span class="n">jump_to</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">left_x</span> <span class="o">+</span> <span class="n">size</span> <span class="o">*</span> <span class="mf">0.73</span><span class="p">,</span> <span class="n">base_y</span> <span class="o">+</span> <span class="n">size</span> <span class="o">*</span> <span class="mf">0.8</span><span class="p">)</span>
+        <span class="n">draw_square</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">window_size</span><span class="p">,</span> <span class="n">WINDOW_COLOR</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">draw_tree</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">center_x</span><span class="p">,</span> <span class="n">base_y</span><span class="p">,</span> <span class="n">size</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Draw a tree whose trunk is centered on center_x and rests on base_y.</span>
+
+<span class="sd">    size: radius of the round foliage. The trunk is scaled from it.</span>
+<span class="sd">    """</span>
+    <span class="n">trunk_width</span> <span class="o">=</span> <span class="n">size</span> <span class="o">*</span> <span class="n">TRUNK_WIDTH_RATIO</span>
+    <span class="n">trunk_height</span> <span class="o">=</span> <span class="n">size</span> <span class="o">*</span> <span class="n">TRUNK_HEIGHT_RATIO</span>
+
+    <span class="c1"># Trunk (draw_rectangle starts at the top-left corner)</span>
+    <span class="n">jump_to</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">center_x</span> <span class="o">-</span> <span class="n">trunk_width</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="n">base_y</span> <span class="o">+</span> <span class="n">trunk_height</span><span class="p">)</span>
+    <span class="n">draw_rectangle</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">trunk_width</span><span class="p">,</span> <span class="n">trunk_height</span><span class="p">,</span> <span class="n">TRUNK_COLOR</span><span class="p">)</span>
+
+    <span class="c1"># Foliage sits on top of the trunk</span>
+    <span class="n">draw_circle_at</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">center_x</span><span class="p">,</span> <span class="n">base_y</span> <span class="o">+</span> <span class="n">trunk_height</span> <span class="o">+</span> <span class="n">size</span><span class="p">,</span> <span class="n">size</span><span class="p">,</span> <span class="n">FOLIAGE_COLOR</span><span class="p">)</span>
+
+
+<span class="c1"># =====================================================================</span>
+<span class="c1"># SCENES</span>
+<span class="c1"># =====================================================================</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">draw_original_scene</span><span class="p">(</span><span class="n">t</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Recreate the Project 2 scene exactly, using the new functions."""</span>
+    <span class="n">draw_sky</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">SKY_COLOR</span><span class="p">)</span>
+    <span class="n">draw_ground</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="o">-</span><span class="mi">300</span><span class="p">,</span> <span class="n">GROUND_Y</span><span class="p">,</span> <span class="mi">600</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="n">GRASS_COLOR</span><span class="p">)</span>
+    <span class="n">draw_sun</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="mi">200</span><span class="p">,</span> <span class="mi">200</span><span class="p">,</span> <span class="mi">50</span><span class="p">)</span>
+    <span class="n">draw_house</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="o">-</span><span class="mi">200</span><span class="p">,</span> <span class="n">GROUND_Y</span><span class="p">,</span> <span class="mi">150</span><span class="p">)</span>
+    <span class="n">draw_tree</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="mi">115</span><span class="p">,</span> <span class="n">TREE_BASE_Y</span><span class="p">,</span> <span class="mi">50</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">draw_enhanced_scene</span><span class="p">(</span><span class="n">t</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""A busier neighborhood built by reusing the same figure functions."""</span>
+    <span class="n">draw_sky</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">SKY_COLOR</span><span class="p">)</span>
+    <span class="n">draw_ground</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="o">-</span><span class="mi">400</span><span class="p">,</span> <span class="n">GROUND_Y</span><span class="p">,</span> <span class="mi">800</span><span class="p">,</span> <span class="mi">200</span><span class="p">,</span> <span class="n">GRASS_COLOR</span><span class="p">)</span>
+    <span class="n">draw_sun</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="mi">250</span><span class="p">,</span> <span class="mi">200</span><span class="p">,</span> <span class="mi">45</span><span class="p">,</span> <span class="n">rays</span><span class="o">=</span><span class="mi">12</span><span class="p">)</span>
+
+    <span class="c1"># Each cloud: (center x, center y, scale)</span>
+    <span class="n">clouds</span> <span class="o">=</span> <span class="p">[(</span><span class="o">-</span><span class="mi">250</span><span class="p">,</span> <span class="mi">200</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">),</span> <span class="p">(</span><span class="o">-</span><span class="mi">60</span><span class="p">,</span> <span class="mi">230</span><span class="p">,</span> <span class="mf">0.8</span><span class="p">),</span> <span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">185</span><span class="p">,</span> <span class="mf">0.6</span><span class="p">)]</span>
+    <span class="k">for</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">scale</span> <span class="ow">in</span> <span class="n">clouds</span><span class="p">:</span>
+        <span class="n">draw_cloud</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">scale</span><span class="p">)</span>
+
+    <span class="c1"># Each house: (left x, size, wall color, roof color, door color)</span>
+    <span class="n">houses</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="p">(</span><span class="o">-</span><span class="mi">330</span><span class="p">,</span> <span class="mi">80</span><span class="p">,</span> <span class="s2">"lightyellow"</span><span class="p">,</span> <span class="s2">"firebrick"</span><span class="p">,</span> <span class="s2">"sienna"</span><span class="p">),</span>
+        <span class="p">(</span><span class="o">-</span><span class="mi">235</span><span class="p">,</span> <span class="mi">120</span><span class="p">,</span> <span class="n">HOUSE_WALL_COLOR</span><span class="p">,</span> <span class="n">ROOF_COLOR</span><span class="p">,</span> <span class="n">DOOR_COLOR</span><span class="p">),</span>
+        <span class="p">(</span><span class="o">-</span><span class="mi">100</span><span class="p">,</span> <span class="mi">90</span><span class="p">,</span> <span class="s2">"lightblue"</span><span class="p">,</span> <span class="s2">"darkslategray"</span><span class="p">,</span> <span class="s2">"peru"</span><span class="p">),</span>
+    <span class="p">]</span>
+    <span class="k">for</span> <span class="n">x</span><span class="p">,</span> <span class="n">size</span><span class="p">,</span> <span class="n">wall</span><span class="p">,</span> <span class="n">roof</span><span class="p">,</span> <span class="n">door</span> <span class="ow">in</span> <span class="n">houses</span><span class="p">:</span>
+        <span class="n">draw_house</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">GROUND_Y</span><span class="p">,</span> <span class="n">size</span><span class="p">,</span> <span class="n">wall</span><span class="p">,</span> <span class="n">roof</span><span class="p">,</span> <span class="n">door</span><span class="p">,</span> <span class="n">has_window</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+    <span class="c1"># Each tree: (trunk center x, foliage radius)</span>
+    <span class="n">trees</span> <span class="o">=</span> <span class="p">[(</span><span class="mi">40</span><span class="p">,</span> <span class="mi">40</span><span class="p">),</span> <span class="p">(</span><span class="mi">120</span><span class="p">,</span> <span class="mi">45</span><span class="p">),</span> <span class="p">(</span><span class="mi">210</span><span class="p">,</span> <span class="mi">35</span><span class="p">),</span> <span class="p">(</span><span class="mi">290</span><span class="p">,</span> <span class="mi">40</span><span class="p">)]</span>
+    <span class="k">for</span> <span class="n">x</span><span class="p">,</span> <span class="n">size</span> <span class="ow">in</span> <span class="n">trees</span><span class="p">:</span>
+        <span class="n">draw_tree</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">TREE_BASE_Y</span><span class="p">,</span> <span class="n">size</span><span class="p">)</span>
+
+
+<span class="c1">#YOU MUST add function calls in this draw_scence function defintion</span>
+<span class="c1"># to create your scence (No statements outside of function definiions)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">draw_scene</span><span class="p">(</span><span class="n">t</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Draw either the original or the enhanced scene."""</span>
+    <span class="k">if</span> <span class="n">SHOW_ENHANCED_SCENE</span><span class="p">:</span>
+        <span class="n">draw_enhanced_scene</span><span class="p">(</span><span class="n">t</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">draw_original_scene</span><span class="p">(</span><span class="n">t</span><span class="p">)</span>
+
+
+<span class="c1"># This is the main() function that starts off the execution</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">():</span>
+    <span class="n">t</span><span class="p">,</span> <span class="n">screen</span> <span class="o">=</span> <span class="n">setup_turtle</span><span class="p">()</span>
+    <span class="n">draw_scene</span><span class="p">(</span><span class="n">t</span><span class="p">)</span>
+    <span class="n">screen</span><span class="o">.</span><span class="n">mainloop</span><span class="p">()</span>
+
+<span class="c1"># if this script is executed, call the main() function</span>
+<span class="c1"># meaning when is file is run directly</span>
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="n">main</span><span class="p">()</span>
+</pre></div>
+
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Sheldon Jensen | <a href="index.html">Back to About Me</a></p>
+    </footer>
+
+</body>
+</html>
